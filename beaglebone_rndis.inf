@@ -1,0 +1,45 @@
+; BeagleBone Black RNDIS Driver Installation
+; Based on Microsoft Remote NDIS Template
+; Compatible with Windows 10/11
+
+[Version]
+Signature           = "$Windows NT$"
+Class               = Net
+ClassGUID           = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider            = %ProviderName%
+DriverVer           = 11/08/2025,12.11.0.1
+CatalogFile.NTamd64 = beaglebone_rndis_amd64.cat
+CatalogFile.NTarm64 = beaglebone_rndis_arm64.cat
+
+[Manufacturer]
+%ManufacturerName%  = DeviceList, NTamd64, NTarm64
+
+[DeviceList.NTamd64]
+%DeviceName%        = RNDIS.NT.6.0, USB\VID_0451&PID_6141
+
+[DeviceList.NTarm64]
+%DeviceName%        = RNDIS.NT.6.0, USB\VID_0451&PID_6141
+
+[RNDIS.NT.6.0]
+Characteristics     = 0x84   ; NCF_PHYSICAL + NCF_HAS_UI
+BusType             = 15
+include             = netrndis.inf
+needs               = Usb_Rndis6.ndi
+AddReg              = Rndis_AddReg
+*IfType             = 6      ; IF_TYPE_ETHERNET_CSMACD
+*MediaType          = 0      ; NdisMedium802_3
+*PhysicalMediaType  = 0      ; NdisPhysicalMediumUnspecified
+
+[RNDIS.NT.6.0.Services]
+include             = netrndis.inf
+needs               = Usb_Rndis6.ndi.Services
+
+[Rndis_AddReg]
+HKR, Ndi,                       Service,        0, "usb8023"
+HKR, Ndi\Interfaces,            UpperRange,     0, "ndis5"
+HKR, Ndi\Interfaces,            LowerRange,     0, "ethernet"
+
+[Strings]
+ProviderName        = "NuttX Project"
+ManufacturerName    = "Texas Instruments / NuttX"
+DeviceName          = "BeagleBone Black Remote NDIS Network Device"

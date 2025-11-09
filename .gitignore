@@ -1,0 +1,29 @@
+# Exclude PDFs and their extracted text
+*.pdf
+*.txt
+
+# Exclude markdown documentation files
+*.md
+
+# Exclude build artifacts
+*.o
+*.su
+*.a
+*.so
+*.elf
+*.hex
+*.map
+nuttx.bin
+nuttx/nuttx
+
+# Exclude backup folder
+respaldo/
+
+# Exclude IDE/editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# Keep important config files
+!README.md
